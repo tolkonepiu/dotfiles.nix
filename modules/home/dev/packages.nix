@@ -7,7 +7,6 @@
     docker
     docker-compose
     kubectl
-    llm-agents.paseo
 
     # Python packages
     pipx
