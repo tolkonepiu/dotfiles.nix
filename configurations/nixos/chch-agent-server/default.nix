@@ -31,7 +31,10 @@ in {
     networkConfig.DHCP = "yes";
   };
 
-  users.users.chch.extraGroups = ["docker"];
+  users.users.chch = {
+    extraGroups = ["docker"];
+    linger = true;
+  };
   # The key-only wheel user has no password to supply to sudo.
   security.sudo.wheelNeedsPassword = false;
 
