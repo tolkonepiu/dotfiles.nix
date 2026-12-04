@@ -15,5 +15,6 @@
     useUserPackages = true;
     # Automatically move old dotfiles out of the way
     backupFileExtension = "dotfiles-backup";
+    overwriteBackup = true;
   };
 }
