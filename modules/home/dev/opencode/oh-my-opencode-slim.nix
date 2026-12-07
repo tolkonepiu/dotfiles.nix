@@ -79,7 +79,7 @@
   programs.opencode = {
     settings = {
       plugin = [
-        "oh-my-opencode-slim@3.0.8"
+        "oh-my-opencode-slim@3.0.9"
       ];
       agent = {
         # Use oh-my-opencode-slim agents instead of OpenCode built-ins.
@@ -92,7 +92,7 @@
     };
     cli = {
       plugin = [
-        "oh-my-opencode-slim@3.0.8"
+        "oh-my-opencode-slim@3.0.9"
       ];
     };
   };
