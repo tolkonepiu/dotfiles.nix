@@ -15,7 +15,7 @@
       presets = {
         main = {
           orchestrator = {
-            model = "openai/gpt-6.1-sol";
+            model = "openai/gpt-6.2-sol";
             variant = "high";
             skills = ["*"];
             mcps = [
@@ -25,7 +25,7 @@
           };
 
           oracle = {
-            model = "openai/gpt-6-astra";
+            model = "openai/gpt-6.2-astra";
             variant = "xhigh";
             skills = [
               "refactor-plan"
@@ -59,7 +59,7 @@
           };
 
           fixer = {
-            model = "openai/gpt-6.1-sol";
+            model = "openai/gpt-6.2-sol";
             variant = "medium";
             skills = [
               "refactor"
