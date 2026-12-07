@@ -35,7 +35,7 @@
           };
 
           explorer = {
-            model = "openai/gpt-6.2-sol-fast";
+            model = "openai/gpt-6-luna-fast";
             variant = "low";
             skills = ["context-map"];
             mcps = [
@@ -46,7 +46,7 @@
           };
 
           designer = {
-            model = "openai/gpt-6.2-sol";
+            model = "openai/gpt-6.1-terra";
             variant = "medium";
             skills = [
               "composition-patterns"
