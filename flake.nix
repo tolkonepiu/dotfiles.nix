@@ -111,7 +111,7 @@
       };
     };
     paneru = {
-      url = "github:karinushka/paneru/v0.6.0";
+      url = "github:karinushka/paneru/v0.6.1";
       inputs = {
         nixpkgs.follows = "nixpkgs-darwin";
         flake-parts.follows = "flake-parts";
