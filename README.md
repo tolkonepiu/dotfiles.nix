@@ -40,7 +40,7 @@
   [Betterfox](https://github.com/yokoffing/Betterfox) optimizations and
   declaratively managed extensions.
 - **Multi-agent OpenCode**: [oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim/)
-  orchestrates specialist agents with dedicated models, tools, and skills;
+  orchestrates specialist agents with dedicated models, tools, and skills.
   [Hindsight](https://github.com/vectorize-io/hindsight) adds persistent
   coding-agent memory. The same setup runs locally and on the headless server.
 - **Shared MCP configuration**: OpenCode, Codex, and Claude Code use the same
@@ -56,8 +56,3 @@
   desktop mode runs [niri](https://github.com/niri-wm/niri) and
   [Noctalia](https://github.com/noctalia-dev/noctalia). A custom session action
   returns directly to Gaming Mode.
-- **Gamepad-controlled Wayland desktop**: Steam Input keyboard and mouse
-  emulation via `extest` lets the Deck's controls drive the desktop.
-- **NixOS updates in the shell**: A custom Noctalia plugin checks this
-  repository's `main` branch, installs updates, and reports when a reboot is
-  needed. Scheduled updates use the same system service; reboots stay manual.
