@@ -70,6 +70,10 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
+    homebrew-omlx = {
+      url = "github:jundot/omlx";
+      flake = false;
+    };
 
     # Software inputs
     niri.url = "github:epireyn/niri-flake";

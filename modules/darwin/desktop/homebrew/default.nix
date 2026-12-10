@@ -8,6 +8,7 @@ in {
   imports = [
     inputs.nix-homebrew.darwinModules.nix-homebrew
     ./taps.nix
+    ./brews.nix
     ./casks.nix
     ./appstore.nix
   ];
@@ -25,6 +26,7 @@ in {
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
+      "jundot/homebrew-omlx" = inputs.homebrew-omlx;
     };
     mutableTaps = false;
     autoMigrate = true;
