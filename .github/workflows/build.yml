@@ -12,7 +12,6 @@ on:
       - flake.lock
       - flake.nix
   pull_request:
-    # A path filter would leave the required check pending.
     branches: *branches
 
 permissions:
