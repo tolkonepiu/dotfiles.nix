@@ -3,17 +3,17 @@ name: Build
 
 on:
   push:
-    branches: &branches
+    branches:
       - main
-    paths: &paths
+    paths:
       - modules/**
       - configurations/**
       - overlays/**
       - flake.lock
       - flake.nix
   pull_request:
-    paths: *paths
-    branches: *branches
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -92,3 +92,23 @@ jobs:
         run: >
           nix build ".#nixosConfigurations.${NIXOS_CONFIG}.config.system.build.toplevel"
           --no-link --print-build-logs
+
+  build-required:
+    name: Build required
+    needs: [discover-configs, build-macos, build-nixos]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all discovered builds to pass
+        env:
+          DISCOVERY: ${{ needs.discover-configs.result }}
+          DARWIN_RESULT: ${{ needs.build-macos.result }}
+          DARWIN_CONFIGS: ${{ needs.discover-configs.outputs.darwin-configs }}
+          NIXOS_RESULT: ${{ needs.build-nixos.result }}
+          NIXOS_CONFIGS: ${{ needs.discover-configs.outputs.nixos-configs }}
+        shell: bash
+        run: |
+          echo "Discovery: $DISCOVERY; Darwin: $DARWIN_RESULT; NixOS: $NIXOS_RESULT"
+          [[ $DISCOVERY == success ]] &&
+            [[ $DARWIN_RESULT == success || ( $DARWIN_RESULT == skipped && $DARWIN_CONFIGS == '[]' ) ]] &&
+            [[ $NIXOS_RESULT == success || ( $NIXOS_RESULT == skipped && $NIXOS_CONFIGS == '[]' ) ]]
