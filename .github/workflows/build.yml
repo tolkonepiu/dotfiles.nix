@@ -3,7 +3,7 @@ name: Build
 
 on:
   push:
-    branches:
+    branches: &branches
       - main
     paths:
       - modules/**
@@ -12,8 +12,8 @@ on:
       - flake.lock
       - flake.nix
   pull_request:
-    branches:
-      - main
+    # A path filter would leave the required check pending.
+    branches: *branches
 
 permissions:
   contents: read
@@ -93,22 +93,19 @@ jobs:
           nix build ".#nixosConfigurations.${NIXOS_CONFIG}.config.system.build.toplevel"
           --no-link --print-build-logs
 
-  build-required:
-    name: Build required
+  build-summary:
+    name: Build summary
     needs: [discover-configs, build-macos, build-nixos]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
-      - name: Require all discovered builds to pass
-        env:
-          DISCOVERY: ${{ needs.discover-configs.result }}
-          DARWIN_RESULT: ${{ needs.build-macos.result }}
-          DARWIN_CONFIGS: ${{ needs.discover-configs.outputs.darwin-configs }}
-          NIXOS_RESULT: ${{ needs.build-nixos.result }}
-          NIXOS_CONFIGS: ${{ needs.discover-configs.outputs.nixos-configs }}
-        shell: bash
-        run: |
-          echo "Discovery: $DISCOVERY; Darwin: $DARWIN_RESULT; NixOS: $NIXOS_RESULT"
-          [[ $DISCOVERY == success ]] &&
-            [[ $DARWIN_RESULT == success || ( $DARWIN_RESULT == skipped && $DARWIN_CONFIGS == '[]' ) ]] &&
-            [[ $NIXOS_RESULT == success || ( $NIXOS_RESULT == skipped && $NIXOS_CONFIGS == '[]' ) ]]
+      - name: Fail if a build did not pass
+        if: >-
+          ${{
+            needs.discover-configs.result != 'success' ||
+            contains(needs.*.result, 'failure') ||
+            contains(needs.*.result, 'cancelled') ||
+            (needs.build-macos.result == 'skipped' && needs.discover-configs.outputs.darwin-configs != '[]') ||
+            (needs.build-nixos.result == 'skipped' && needs.discover-configs.outputs.nixos-configs != '[]')
+          }}
+        run: exit 1

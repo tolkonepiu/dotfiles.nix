@@ -9,7 +9,7 @@ on:
 
 jobs:
   tests:
-    name: Tests required
+    name: Tests
     runs-on: ubuntu-26.04
 
     steps:
