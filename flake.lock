@@ -440,6 +440,22 @@
         "type": "github"
       }
     },
+    "homebrew-omlx": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796351018,
+        "narHash": "sha256-OTAwMqjJSBJqVdH3WJKCzwwWtR4ZW9las10bwAJ+Lf0=",
+        "owner": "jundot",
+        "repo": "omlx",
+        "rev": "4acaf21817382d7956dc38de81693b6e9877ce1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jundot",
+        "repo": "omlx",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -861,6 +877,7 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-omlx": "homebrew-omlx",
         "import-tree": "import-tree",
         "krewfile": "krewfile",
         "llm-agents": "llm-agents",
