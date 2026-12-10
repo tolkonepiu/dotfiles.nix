@@ -30,8 +30,6 @@
 
   # Allow games to request temporary performance optimizations.
   programs.gamemode.enable = true;
-  # Enable Steam Input keyboard/mouse emulation on Wayland via uinput.
-  programs.steam.extest.enable = true;
 
   # Only run the vendor's firmware updaters while connected to external power.
   systemd.services = {
