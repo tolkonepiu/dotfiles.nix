@@ -14,6 +14,7 @@
 
     # AI tools
     "chatgpt"
+    "claude"
     "paseo"
 
     # Productivity and note-taking
