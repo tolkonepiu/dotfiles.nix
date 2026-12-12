@@ -3,13 +3,8 @@
   lib,
   pkgs,
   ...
-}: let
-  inherit (flake) inputs;
-in {
-  imports = [
-    ./binds.nix
-    inputs.niri.homeModules.stylix
-  ];
+}: {
+  imports = [./binds.nix];
 
   programs.niri.settings = {
     hotkey-overlay.skip-at-startup = true;
@@ -28,9 +23,5 @@ in {
       enable = true;
       path = lib.getExe flake.inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.xwayland-satellite-stable;
     };
-  };
-
-  stylix.targets = {
-    niri.enable = true;
   };
 }
