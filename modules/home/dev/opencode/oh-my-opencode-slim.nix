@@ -25,7 +25,7 @@
           };
 
           oracle = {
-            model = "openai/gpt-6.2-astra";
+            model = "openai/gpt-6.3-astra";
             variant = "xhigh";
             skills = [
               "refactor-plan"
