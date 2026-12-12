@@ -2,7 +2,6 @@
 {
   inputs,
   self,
-  lib,
   ...
 }: {
   imports = [
@@ -16,21 +15,14 @@
     system,
     pkgs,
     ...
-  }: let
-    nixpkgs =
-      if lib.hasSuffix "-darwin" system
-      then inputs.nixpkgs-darwin
-      else inputs.nixpkgs;
-  in {
-    nixos-unified.primary-inputs = ["nixpkgs" "nixpkgs-darwin" "home-manager" "nix-darwin"];
-
-    _module.args.pkgs = import nixpkgs {
+  }: {
+    _module.args.pkgs = import inputs.nixpkgs {
       inherit system;
       config.allowUnfree = true;
       overlays = builtins.attrValues self.overlays;
     };
 
-    checks.nixpkgs-source = assert toString pkgs.path == nixpkgs.outPath;
+    checks.nixpkgs-source = assert toString pkgs.path == inputs.nixpkgs.outPath;
     assert pkgs.config.allowUnfree;
     assert builtins.length pkgs.overlays == builtins.length (builtins.attrValues self.overlays);
       pkgs.runCommand "nixpkgs-source" {} "touch $out";

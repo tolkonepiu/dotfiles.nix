@@ -27,9 +27,8 @@
     # Principle inputs (updated by `nix run .#update`)
     systems.url = "github:nix-systems/default";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-darwin.url = "github:nix-darwin/nix-darwin";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -109,7 +108,7 @@
     paneru = {
       url = "github:karinushka/paneru/v0.6.1";
       inputs = {
-        nixpkgs.follows = "nixpkgs-darwin";
+        nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         nix-darwin.follows = "nix-darwin";
         import-tree.follows = "import-tree";

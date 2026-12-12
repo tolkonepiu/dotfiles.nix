@@ -19,38 +19,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 🧬 Compare nixpkgs and nixpkgs-darwin revs in flake.lock
+      - name: 🧬 Compare nixpkgs revs in flake.lock
         shell: bash
         run: |
           set -euo pipefail
 
-          base_file="$(mktemp)"
+          nixpkgs_rev() {
+            jq -er '
+              (.nodes[.root].inputs.nixpkgs // error("missing root nixpkgs input")) as $input
+              | .nodes[$input].locked.rev // error("missing nixpkgs locked rev")
+            ' "$@"
+          }
 
-          git show "origin/${{ github.base_ref }}:flake.lock" > "$base_file"
+          old_rev="$(git show "origin/${{ github.base_ref }}:flake.lock" | nixpkgs_rev)"
+          new_rev="$(nixpkgs_rev flake.lock)"
 
-          changed=false
-          for input in nixpkgs nixpkgs-darwin; do
-            old_rev="$(
-              jq -er --arg input "$input" \
-                '.nodes[$input].locked.rev' "$base_file"
-            )"
+          echo "Base nixpkgs rev: $old_rev"
+          echo "PR nixpkgs rev:   $new_rev"
 
-            new_rev="$(
-              jq -er --arg input "$input" \
-                '.nodes[$input].locked.rev' flake.lock
-            )"
-
-            echo "Base $input rev: $old_rev"
-            echo "PR $input rev:   $new_rev"
-
-            if [[ "$old_rev" != "$new_rev" ]]; then
-              changed=true
-              echo "$input rev changed: $old_rev -> $new_rev"
-            fi
-          done
-
-          if [[ "$changed" == false ]]; then
-            echo "::error::flake.lock changed, but neither nixpkgs nor nixpkgs-darwin rev changed."
+          if [[ "$old_rev" == "$new_rev" ]]; then
+            echo "::error::flake.lock changed, but the nixpkgs rev did not change."
             echo "::error::This Renovate PR appears to update only non-nixpkgs inputs."
             exit 1
           fi
+
+          echo "nixpkgs rev changed: $old_rev -> $new_rev"
