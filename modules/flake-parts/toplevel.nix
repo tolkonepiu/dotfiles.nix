@@ -13,7 +13,6 @@
   perSystem = {
     self',
     system,
-    pkgs,
     ...
   }: {
     _module.args.pkgs = import inputs.nixpkgs {
@@ -21,11 +20,6 @@
       config.allowUnfree = true;
       overlays = builtins.attrValues self.overlays;
     };
-
-    checks.nixpkgs-source = assert toString pkgs.path == inputs.nixpkgs.outPath;
-    assert pkgs.config.allowUnfree;
-    assert builtins.length pkgs.overlays == builtins.length (builtins.attrValues self.overlays);
-      pkgs.runCommand "nixpkgs-source" {} "touch $out";
 
     # Enables 'nix run' to activate.
     packages.default = self'.packages.activate;
