@@ -9,7 +9,7 @@
     lib.concatMap (n: [
       {
         name = "Ctrl+Alt+${toString n}";
-        value.action = actions.focus-workspace n;
+        value.action.focus-workspace = n;
       }
       {
         name = "Mod+Ctrl+Alt+${toString n}";
