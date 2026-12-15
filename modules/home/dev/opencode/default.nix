@@ -41,7 +41,7 @@ in {
       ]) (lib.concatMap (path: [path "${path}/*"]) readRoots);
       plugin = [
         "opencode-atuin-history@1.1.0"
-        "@dietrichgebert/ponytail@5.3.3"
+        "@dietrichgebert/ponytail@5.4.0"
         "@vectorize-io/hindsight-coding-agents@0.9.1"
       ];
     };
