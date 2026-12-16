@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  home.packages = [pkgs.llm-agents.paseo];
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.llm-agents.paseo];
 
   systemd.user = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     startServices = true;
