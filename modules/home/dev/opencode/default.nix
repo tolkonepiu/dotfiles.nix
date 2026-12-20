@@ -47,7 +47,7 @@ in {
     };
     cli = {
       plugin = [
-        "opencode-terminal-progress@1.4.0"
+        "opencode-terminal-progress@1.4.1"
       ];
       attention = {
         enabled = true;
