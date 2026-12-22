@@ -20,7 +20,7 @@ in {
         app = "${homeDirectory}/Applications/Home Manager Apps/Firefox.app";
       }
       {
-        app = "/Applications/Visual Studio Code - Insiders.app";
+        app = "/Applications/RSCode.app";
       }
       {
         app = "${homeDirectory}/Applications/Home Manager Apps/Spotify.app";

@@ -2,7 +2,7 @@
   homebrew.casks = [
     # Development tools
     "gitify"
-    "visual-studio-code@insiders"
+    "rscode"
 
     # Privacy and security
     "1password"
