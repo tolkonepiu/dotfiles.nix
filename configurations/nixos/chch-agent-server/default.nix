@@ -44,5 +44,6 @@ in {
     storageDriver = "overlay2";
   };
 
+  system.autoUpgrade.allowReboot = true;
   system.stateVersion = "26.11";
 }
