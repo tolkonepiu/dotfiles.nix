@@ -42,7 +42,7 @@ in {
       plugin = [
         "opencode-atuin-history@1.1.0"
         "@dietrichgebert/ponytail@5.4.0"
-        "@vectorize-io/hindsight-coding-agents@0.9.1"
+        "@vectorize-io/hindsight-coding-agents@0.10.1"
       ];
     };
     cli = {
