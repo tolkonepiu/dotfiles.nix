@@ -20,22 +20,6 @@
         "type": "github"
       }
     },
-    "awesome-copilot": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797992714,
-        "narHash": "sha256-YskRPEnHZixfmGTLySkbgkFDqqtE8AUC24D8ML+rvXI=",
-        "owner": "github",
-        "repo": "awesome-copilot",
-        "rev": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-        "type": "github"
-      },
-      "original": {
-        "owner": "github",
-        "repo": "awesome-copilot",
-        "type": "github"
-      }
-    },
     "betterfox": {
       "flake": false,
       "locked": {
@@ -721,7 +705,6 @@
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
-        "awesome-copilot": "awesome-copilot",
         "betterfox": "betterfox",
         "catppuccin": "catppuccin",
         "chaotic": "chaotic",
