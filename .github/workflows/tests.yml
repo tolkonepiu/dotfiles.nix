@@ -25,4 +25,4 @@ jobs:
         uses: DeterminateSystems/flake-checker-action@786422608c7bded2bbc9741ad9f91356842bf520 # v14
 
       - name: 🚀 Run checks
-        run: nix build --no-link .#checks.x86_64-linux.pre-commit
+        run: nix develop -c pre-commit run --all-files

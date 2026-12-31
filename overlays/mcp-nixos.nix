@@ -7,6 +7,15 @@ _: final: prev: {
           disabledTestPaths =
             (old.disabledTestPaths or [])
             ++ ["tests/server/auth/test_oauth_proxy_storage.py::TestOAuthProxyStorage::test_storage_data_structure"];
+
+          # Keep fixture sessions alive: Python can reuse an id after a session is freed.
+          postPatch =
+            (old.postPatch or "")
+            + ''
+              substituteInPlace tests/server/providers/proxy/test_stateful_proxy_client.py \
+                --replace-fail 'states: dict[int, int]' 'states: dict[object, int]' \
+                --replace-fail 'key = id(context.session)' 'key = context.session'
+            '';
         });
     });
   };
